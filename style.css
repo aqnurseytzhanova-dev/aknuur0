@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'League Spartan', sans-serif;
+  background: linear-gradient(135deg, #5dbea3 0%, #5dbea3 100%);
+  background-attachment: fixed;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.filter-bar {
+  background: white;
+  border-radius: 5px;
+  padding: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 15px 30px rgba(91, 164, 235, 0.2);
+}
+
+.filter-tags {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-tag {
+  background: #eef6f5;
+  color: #5dbea3;
+  padding: 8px 12px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.filter-remove {
+  background: #5dbea3;
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.3s;
+}
+
+.filter-remove:hover {
+  background: #4a9a8a;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #7c8f92;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.clear-btn:hover {
+  color: #5dbea3;
+}
+
+.jobs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.job-card {
+  background: white;
+  border-radius: 5px;
+  padding: 32px;
+  border-left: 5px solid #5dbea3;
+  box-shadow: 0 15px 30px rgba(91, 164, 235, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(91, 164, 235, 0.3);
+}
+
+.job-card.featured {
+  border-left-width: 5px;
+}
+
+.job-header {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8eff5;
+}
+
+.company-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.job-info {
+  flex: 1;
+}
+
+.company-name {
+  color: #5dbea3;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.job-title {
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.job-title:hover {
+  color: #5dbea3;
+}
+
+.job-meta {
+  color: #7c8f92;
+  font-size: 14px;
+  display: flex;
+  gap: 20px;
+}
+
+.job-meta span::after {
+  content: '•';
+  margin-left: 20px;
+  color: #7c8f92;
+}
+
+.job-meta span:last-child::after {
+  content: '';
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-new {
+  background: #5dbea3;
+  color: white;
+}
+
+.badge-featured {
+  background: #2c3e50;
+  color: white;
+}
+
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.job-tag {
+  background: #eef6f5;
+  color: #5dbea3;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  font-family: 'League Spartan', sans-serif;
+}
+
+.job-tag:hover {
+  background: #5dbea3;
+  color: white;
+}
+
+.no-results {
+  text-align: center;
+  color: #7c8f92;
+  padding: 40px;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px 16px;
+  }
+
+  .job-card {
+    padding: 24px;
+  }
+
+  .job-header {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+  }
+
+  .company-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .job-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .job-meta span::after {
+    content: '';
+    margin-left: 0;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .job-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .job-card {
+    padding: 20px;
+    border-left-width: 4px;
+  }
+
+  .company-name {
+    font-size: 14px;
+  }
+
+  .job-title {
+    font-size: 16px;
+  }
+
+  .filter-bar {
+    padding: 16px;
+  }
+
+  .filter-tags {
+    width: 100%;
+  }
+}
